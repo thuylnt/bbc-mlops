@@ -1,0 +1,24 @@
+# MLflow Tracking Server in Docker:
+#   make up                                   (or: docker compose up -d --build)
+# Runs, models and artifacts are kept in the Docker volume `mlflow-data`.
+# Another service already on port 5000? Set MLFLOW_PORT (and MLFLOW_TRACKING_URI, see the README).
+name: bbc-mlops
+
+services:
+  mlflow:
+    build: ./docker/mlflow
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+      --serve-artifacts
+    ports:
+      - "${MLFLOW_PORT:-5000}:5000"
+    volumes:
+      - mlflow-data:/mlflow
+    restart: unless-stopped
+
+volumes:
+  mlflow-data:
