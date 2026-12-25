@@ -1,0 +1,8 @@
+# Also read by dvc.yaml (vars:), so that the paths are written only once.
+raw_path: data/raw/bbc-text.csv
+raw_pointer: data/raw/bbc-text.csv.dvc
+processed_dir: data/processed
+features_dir: data/features
+text_column: text
+label_column: category
+labels: [business, entertainment, politics, sport, tech]

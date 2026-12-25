@@ -1,0 +1,20 @@
+{
+  "logreg": {
+    "accuracy": 0.967684,
+    "macro_f1": 0.967899,
+    "val_accuracy": 0.977818,
+    "val_macro_f1": 0.97717
+  },
+  "lstm": {
+    "accuracy": 0.886894,
+    "macro_f1": 0.886108,
+    "val_accuracy": 0.948207,
+    "val_macro_f1": 0.946605
+  },
+  "naive_bayes": {
+    "accuracy": 0.974865,
+    "macro_f1": 0.974132,
+    "val_accuracy": 0.978417,
+    "val_macro_f1": 0.977546
+  }
+}
