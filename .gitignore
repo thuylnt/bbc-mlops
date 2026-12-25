@@ -1,0 +1,26 @@
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+/data/raw/*.csv
+/data/processed/
+/data/features/
+
+# Models and figures: outputs of the DVC pipeline
+/models/
+/reports/figures/
+/reports/errors.csv
+
+# MLflow
+/mlflow_local/
+/mlflow_server/
+mlruns/
+mlartifacts/
+*.db
+
+# Hydra runs and logs
+/outputs/
+/multirun/
+*.log

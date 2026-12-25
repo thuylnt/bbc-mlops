@@ -1,0 +1,13 @@
+name: lstm
+vocabulary_size: 15000
+max_length: 400            # 90% of the cleaned articles have fewer than 380 words
+embedding_dim: 128
+units: 128                 # best validation macro F1 among 32, 64, 128 x 0.001, 0.003
+pooling: max               # max: max over all time steps | last: last state only (original script)
+spatial_dropout: 0.3
+dropout: 0.3
+learning_rate: 0.001
+batch_size: 32
+epochs: 20
+patience: 4
+validation_size: 0.15      # taken from the training set, for early stopping

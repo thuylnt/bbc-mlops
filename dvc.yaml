@@ -1,0 +1,123 @@
+# The paths come from the Hydra file conf/data/bbc.yaml.
+# Each stage lists under `params` the Hydra files it uses: DVC compares their values with
+# dvc.lock and reruns only the stages whose values changed.
+vars:
+  - conf/data/bbc.yaml
+
+stages:
+  validate:
+    desc: Check the raw data with Pandera
+    cmd: python src/validate.py
+    deps:
+      - src/common.py
+      - src/validate.py
+      - ${raw_path}
+    params:
+      - conf/data/bbc.yaml:
+    metrics:
+      - reports/validation.json:
+          cache: false
+
+  prepare:
+    desc: Clean the texts and split them
+    cmd: python src/prepare.py
+    deps:
+      - src/common.py
+      - src/prepare.py
+      - src/text_cleaning.py
+      - ${raw_path}
+      - reports/validation.json     # no preparation without a successful validation
+    params:
+      - conf/config.yaml:
+          - seed
+      - conf/data/bbc.yaml:
+      - conf/preprocessing/default.yaml:
+    outs:
+      - ${processed_dir}
+
+  features:
+    desc: Build the TF-IDF matrices
+    cmd: python src/features.py
+    deps:
+      - src/common.py
+      - src/features.py
+      - ${processed_dir}
+    params:
+      - conf/config.yaml:
+          - seed
+      - conf/features/tfidf.yaml:
+    outs:
+      - ${features_dir}
+
+  train:
+    foreach:
+      logreg:
+        input: ${features_dir}
+        code: src/models.py
+      naive_bayes:
+        input: ${features_dir}
+        code: src/models.py
+      lstm:
+        input: ${processed_dir}/train.csv
+        code: src/model_lstm.py
+    do:
+      desc: Train ${key}
+      # hydra.run.dir: the configuration written by Hydra stays with the model
+      cmd: python src/train.py model=${key} hydra.run.dir=models/${key}
+      deps:
+        - src/common.py
+        - src/evaluation.py
+        - src/train.py
+        - ${item.code}
+        - ${item.input}
+        - ${processed_dir}/test.csv
+      params:
+        - conf/config.yaml:
+            - seed
+            - cv_folds
+        - conf/model/${key}.yaml:
+      outs:
+        - models/${key}/model
+        - models/${key}/predictions.csv
+        - models/${key}/.hydra/config.yaml
+        - models/${key}/metrics.json
+
+  evaluate:
+    desc: Compare the models
+    cmd: python src/evaluate.py
+    deps:
+      - src/common.py
+      - src/evaluate.py
+      - src/evaluation.py
+      - ${processed_dir}/test.csv
+      - models/logreg/metrics.json
+      - models/logreg/predictions.csv
+      - models/naive_bayes/metrics.json
+      - models/naive_bayes/predictions.csv
+      - models/lstm/metrics.json
+      - models/lstm/predictions.csv
+    params:
+      - conf/evaluation/default.yaml:
+          - models
+          - wordcloud_max_words
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    plots:
+      - reports/figures
+    outs:
+      - reports/errors.csv
+
+  quality_gate:
+    desc: Fail when the best model is under the minimum accuracy
+    cmd: python src/quality_gate.py
+    deps:
+      - reports/metrics.json
+      - src/common.py
+      - src/quality_gate.py
+    params:
+      - conf/evaluation/default.yaml:
+          - min_accuracy
+    outs:
+      - reports/quality_gate.json:
+          cache: false

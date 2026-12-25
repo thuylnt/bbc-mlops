@@ -1,0 +1,7 @@
+enabled: true
+experiment: bbc-classification
+# Server used when it answers, local SQLite file otherwise.
+uri: ${oc.env:MLFLOW_TRACKING_URI,"http://127.0.0.1:5000"}
+fallback_uri: sqlite:///mlflow_local/mlflow.db
+fallback_artifacts: mlflow_local/artifacts
+timeout_seconds: 2

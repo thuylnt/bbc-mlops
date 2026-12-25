@@ -1,0 +1,6 @@
+reports_dir: reports
+models_dir: models
+models: [logreg, naive_bayes, lstm]
+wordcloud_max_words: 60
+# Quality gate. 0.95 is the reference accuracy of the Logistic Regression (0.966) minus two standard errors of an accuracy measured on about 550 test articles (2 x 0.008).
+min_accuracy: 0.95

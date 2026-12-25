@@ -1,0 +1,2 @@
+name: naive_bayes
+alpha: 0.01                # best cross-validated macro F1 among 0.001, 0.01, 0.1, 1

@@ -1,0 +1,11 @@
+lowercase: true
+token_pattern: '\w+'
+min_token_length: 2
+remove_stopwords: true
+normalizer: lemma          # lemma | stem | none
+test_size: 0.25
+# Words of the NLTK English stop word list that are kept (same list as the original scripts).
+kept_stopwords: [my, "haven't", "aren't", can, "no", why, through, herself, she, he, himself,
+  you, "you're", myself, not, here, some, do, does, did, will, "don't", "doesn't", "didn't",
+  "won't", should, "should've", "couldn't", "mightn't", "mustn't", "shouldn't", "hadn't",
+  "wasn't", "wouldn't"]
