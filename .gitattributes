@@ -1,0 +1,5 @@
+# DVC hashes the bytes of the files it depends on. 
+# Without this line, Git on Windows would check the code out with CRLF and DVC would see every stage as changed.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
