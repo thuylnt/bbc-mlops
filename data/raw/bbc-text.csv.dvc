@@ -1,5 +1,5 @@
 outs:
-- md5: 727f3512a65fee101f1f52c78ad64345
-  size: 5059719
+- md5: 53f539aa96c05399661fcc34b8ceff56
+  size: 4824412
   hash: md5
   path: bbc-text.csv
