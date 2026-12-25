@@ -1,0 +1,45 @@
+{
+  "accuracy": 0.988701,
+  "errors": [
+    {
+      "confidence": 0.7279000282287598,
+      "label": "business",
+      "predicted": "politics",
+      "row": 552
+    },
+    {
+      "confidence": 0.5917999744415283,
+      "label": "business",
+      "predicted": "politics",
+      "row": 495
+    },
+    {
+      "confidence": 0.8238999843597412,
+      "label": "business",
+      "predicted": "tech",
+      "row": 198
+    },
+    {
+      "confidence": 0.965399980545044,
+      "label": "business",
+      "predicted": "entertainment",
+      "row": 1118
+    },
+    {
+      "confidence": 0.6822999715805054,
+      "label": "business",
+      "predicted": "politics",
+      "row": 1640
+    },
+    {
+      "confidence": 0.7993999719619751,
+      "label": "politics",
+      "predicted": "business",
+      "row": 1984
+    }
+  ],
+  "macro_f1": 0.989135,
+  "mlflow_run_id": "4bf6456bb81a4178912e63c22c5a8f66",
+  "val_accuracy": 0.979079,
+  "val_macro_f1": 0.978788
+}
