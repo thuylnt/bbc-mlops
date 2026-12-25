@@ -1,13 +1,13 @@
 {
-  "duplicated_texts": 99,
+  "duplicated_texts": 0,
   "failures": [],
-  "rows": 2225,
+  "rows": 2122,
   "rows_per_label": {
-    "business": 510,
-    "entertainment": 386,
-    "politics": 417,
-    "sport": 511,
-    "tech": 401
+    "business": 502,
+    "entertainment": 369,
+    "politics": 403,
+    "sport": 502,
+    "tech": 346
   },
   "valid": true
 }

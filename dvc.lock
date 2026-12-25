@@ -5,16 +5,16 @@ stages:
     deps:
     - path: data/raw/bbc-text.csv
       hash: md5
-      md5: 727f3512a65fee101f1f52c78ad64345
-      size: 5059719
+      md5: 53f539aa96c05399661fcc34b8ceff56
+      size: 4824412
     - path: src/common.py
       hash: md5
-      md5: 0b0d085d427455aa897f6cf72050b5f4
-      size: 2278
+      md5: 028f4550437f396da0cfbb7474c3d6e3
+      size: 2337
     - path: src/validate.py
       hash: md5
-      md5: 21fe8d9edca5ebb7e77e8182ab34ffb3
-      size: 2200
+      md5: e31daec4619319a92bec8fdc052b9aa4
+      size: 2260
     params:
       conf/data/bbc.yaml:
         features_dir: data/features
@@ -32,31 +32,31 @@ stages:
     outs:
     - path: reports/validation.json
       hash: md5
-      md5: afc72c853bd929fd197411b62f7a70d9
-      size: 209
+      md5: c026252558c99bc1e3921ac1a20ee2ea
+      size: 208
   prepare:
     cmd: python src/prepare.py
     deps:
     - path: data/raw/bbc-text.csv
       hash: md5
-      md5: 727f3512a65fee101f1f52c78ad64345
-      size: 5059719
+      md5: 53f539aa96c05399661fcc34b8ceff56
+      size: 4824412
     - path: reports/validation.json
       hash: md5
-      md5: afc72c853bd929fd197411b62f7a70d9
-      size: 209
+      md5: c026252558c99bc1e3921ac1a20ee2ea
+      size: 208
     - path: src/common.py
       hash: md5
-      md5: 0b0d085d427455aa897f6cf72050b5f4
-      size: 2278
+      md5: 028f4550437f396da0cfbb7474c3d6e3
+      size: 2337
     - path: src/prepare.py
       hash: md5
-      md5: 037a507e13295fa0dc3cfca90e4ff5d2
-      size: 1299
+      md5: 42a969f91d09c12bc61bc9af0cd44e21
+      size: 1336
     - path: src/text_cleaning.py
       hash: md5
-      md5: 74460c555c1055d091398074974129fb
-      size: 1485
+      md5: ed0fabd207937430aa37cc8224a5e6a2
+      size: 1528
     params:
       conf/config.yaml:
         seed: 42
@@ -118,25 +118,25 @@ stages:
     outs:
     - path: data/processed
       hash: md5
-      md5: f37c4e83f8b507d619f67900d25565ff.dir
-      size: 3562335
+      md5: 14a6670a28f9d7815b9c80ae5e25c89d.dir
+      size: 3397119
       nfiles: 3
   features:
     cmd: python src/features.py
     deps:
     - path: data/processed
       hash: md5
-      md5: f37c4e83f8b507d619f67900d25565ff.dir
-      size: 3562335
+      md5: 14a6670a28f9d7815b9c80ae5e25c89d.dir
+      size: 3397119
       nfiles: 3
     - path: src/common.py
       hash: md5
-      md5: 0b0d085d427455aa897f6cf72050b5f4
-      size: 2278
+      md5: 028f4550437f396da0cfbb7474c3d6e3
+      size: 2337
     - path: src/features.py
       hash: md5
-      md5: eefb00cdc6a030e98edbafd554d59c7c
-      size: 1329
+      md5: ea81fc370f53ca88463022f94ed1b222
+      size: 1367
     params:
       conf/config.yaml:
         seed: 42
@@ -151,37 +151,37 @@ stages:
     outs:
     - path: data/features
       hash: md5
-      md5: 111ab3907c2cccfb21129839faef48ec.dir
-      size: 12592364
+      md5: 420599eb6838df61566945c669e7312a.dir
+      size: 12368731
       nfiles: 4
   train@logreg:
     cmd: python src/train.py model=logreg hydra.run.dir=models/logreg
     deps:
     - path: data/features
       hash: md5
-      md5: 111ab3907c2cccfb21129839faef48ec.dir
-      size: 12592364
+      md5: 420599eb6838df61566945c669e7312a.dir
+      size: 12368731
       nfiles: 4
     - path: data/processed/test.csv
       hash: md5
-      md5: f86ff359865d8e76987c7821255285ff
-      size: 900691
+      md5: 8ff9d55dfaeb87d7eb0899df673a1412
+      size: 851590
     - path: src/common.py
       hash: md5
-      md5: 0b0d085d427455aa897f6cf72050b5f4
-      size: 2278
+      md5: 028f4550437f396da0cfbb7474c3d6e3
+      size: 2337
     - path: src/evaluation.py
       hash: md5
-      md5: fb5574af3719f1df0834d311efb90b14
-      size: 2220
+      md5: 62f8b804f4e5f012223669d68f7911f3
+      size: 2277
     - path: src/models.py
       hash: md5
-      md5: 04f35a53605df133362f8ea95e7d4a2c
-      size: 1726
+      md5: b8937b4ebe37351869609fc27796d7d0
+      size: 1764
     - path: src/train.py
       hash: md5
-      md5: fd6dceac0256b2ca95ec43aae28e3b71
-      size: 3169
+      md5: a68be92b9803439119468dd254d6d816
+      size: 3244
     params:
       conf/config.yaml:
         cv_folds: 5
@@ -197,45 +197,45 @@ stages:
       size: 1409
     - path: models/logreg/metrics.json
       hash: md5
-      md5: 50b29dd47f66abec2400052a83280d31
-      size: 106
+      md5: aa759a6599e85db53893d695a9f78e44
+      size: 107
     - path: models/logreg/model
       hash: md5
-      md5: 8ae9af47192a836cc2958871ce1d48ff.dir
-      size: 11363807
+      md5: d38d886186b11d6144a1bf6cc28dfa27.dir
+      size: 11394927
       nfiles: 1
     - path: models/logreg/predictions.csv
       hash: md5
-      md5: 4fc1f0ace44827f2a218eea60ff31114
-      size: 15761
+      md5: 0e20052ed86b91f9ba193467d08d1fda
+      size: 15075
   train@naive_bayes:
     cmd: python src/train.py model=naive_bayes hydra.run.dir=models/naive_bayes
     deps:
     - path: data/features
       hash: md5
-      md5: 111ab3907c2cccfb21129839faef48ec.dir
-      size: 12592364
+      md5: 420599eb6838df61566945c669e7312a.dir
+      size: 12368731
       nfiles: 4
     - path: data/processed/test.csv
       hash: md5
-      md5: f86ff359865d8e76987c7821255285ff
-      size: 900691
+      md5: 8ff9d55dfaeb87d7eb0899df673a1412
+      size: 851590
     - path: src/common.py
       hash: md5
-      md5: 0b0d085d427455aa897f6cf72050b5f4
-      size: 2278
+      md5: 028f4550437f396da0cfbb7474c3d6e3
+      size: 2337
     - path: src/evaluation.py
       hash: md5
-      md5: fb5574af3719f1df0834d311efb90b14
-      size: 2220
+      md5: 62f8b804f4e5f012223669d68f7911f3
+      size: 2277
     - path: src/models.py
       hash: md5
-      md5: 04f35a53605df133362f8ea95e7d4a2c
-      size: 1726
+      md5: b8937b4ebe37351869609fc27796d7d0
+      size: 1764
     - path: src/train.py
       hash: md5
-      md5: fd6dceac0256b2ca95ec43aae28e3b71
-      size: 3169
+      md5: a68be92b9803439119468dd254d6d816
+      size: 3244
     params:
       conf/config.yaml:
         cv_folds: 5
@@ -250,44 +250,44 @@ stages:
       size: 1400
     - path: models/naive_bayes/metrics.json
       hash: md5
-      md5: b08bb934b2f440911aa71083fe00fe5d
+      md5: 208cc5d4b9fc9198c0f3214bf6eb4fd9
       size: 107
     - path: models/naive_bayes/model
       hash: md5
-      md5: 686ed63cd0bc83257d872c0564a85336.dir
-      size: 22726527
+      md5: 5ec5d8f98c40227c448c716d390fbc3c.dir
+      size: 22788767
       nfiles: 1
     - path: models/naive_bayes/predictions.csv
       hash: md5
-      md5: fb10fa547dc036099ceed8d3ced45063
-      size: 14643
+      md5: 0bfbc3d241ebc49385ce66951337bd83
+      size: 14000
   train@lstm:
     cmd: python src/train.py model=lstm hydra.run.dir=models/lstm
     deps:
     - path: data/processed/test.csv
       hash: md5
-      md5: f86ff359865d8e76987c7821255285ff
-      size: 900691
+      md5: 8ff9d55dfaeb87d7eb0899df673a1412
+      size: 851590
     - path: data/processed/train.csv
       hash: md5
-      md5: c2a434897fa87353becc0eff7e8427f8
-      size: 2660895
+      md5: 47c210fd6a666ba77e0b51a38447d76a
+      size: 2544780
     - path: src/common.py
       hash: md5
-      md5: 0b0d085d427455aa897f6cf72050b5f4
-      size: 2278
+      md5: 028f4550437f396da0cfbb7474c3d6e3
+      size: 2337
     - path: src/evaluation.py
       hash: md5
-      md5: fb5574af3719f1df0834d311efb90b14
-      size: 2220
+      md5: 62f8b804f4e5f012223669d68f7911f3
+      size: 2277
     - path: src/model_lstm.py
       hash: md5
-      md5: 3cba60f06a2f0d99eba5fa8294eda821
-      size: 3801
+      md5: cc34d1da4f9534016bf54d7e41c5c8fb
+      size: 3887
     - path: src/train.py
       hash: md5
-      md5: fd6dceac0256b2ca95ec43aae28e3b71
-      size: 3169
+      md5: a68be92b9803439119468dd254d6d816
+      size: 3244
     params:
       conf/config.yaml:
         cv_folds: 5
@@ -313,60 +313,60 @@ stages:
       size: 1611
     - path: models/lstm/metrics.json
       hash: md5
-      md5: 6ce6ded08db34e56d75a1c238c7c55ab
+      md5: 2ffcfc81d8e6c9fc60d026109ea8ef7c
       size: 107
     - path: models/lstm/model
       hash: md5
-      md5: c7ad580cc245cf4b49ddcf06d4fd4730.dir
-      size: 26737459
+      md5: fce489b0a70c9f2afbc74f42b4733592.dir
+      size: 26737437
       nfiles: 2
     - path: models/lstm/predictions.csv
       hash: md5
-      md5: 899ebed5cfc5ed8fbafcebe1076c21d7
-      size: 15952
+      md5: 42376352d0fd8c2b0b4c2d5ee94034fc
+      size: 14849
   evaluate:
     cmd: python src/evaluate.py
     deps:
     - path: data/processed/test.csv
       hash: md5
-      md5: f86ff359865d8e76987c7821255285ff
-      size: 900691
+      md5: 8ff9d55dfaeb87d7eb0899df673a1412
+      size: 851590
     - path: models/logreg/metrics.json
       hash: md5
-      md5: 50b29dd47f66abec2400052a83280d31
-      size: 106
+      md5: aa759a6599e85db53893d695a9f78e44
+      size: 107
     - path: models/logreg/predictions.csv
       hash: md5
-      md5: 4fc1f0ace44827f2a218eea60ff31114
-      size: 15761
+      md5: 0e20052ed86b91f9ba193467d08d1fda
+      size: 15075
     - path: models/lstm/metrics.json
       hash: md5
-      md5: 6ce6ded08db34e56d75a1c238c7c55ab
+      md5: 2ffcfc81d8e6c9fc60d026109ea8ef7c
       size: 107
     - path: models/lstm/predictions.csv
       hash: md5
-      md5: 899ebed5cfc5ed8fbafcebe1076c21d7
-      size: 15952
+      md5: 42376352d0fd8c2b0b4c2d5ee94034fc
+      size: 14849
     - path: models/naive_bayes/metrics.json
       hash: md5
-      md5: b08bb934b2f440911aa71083fe00fe5d
+      md5: 208cc5d4b9fc9198c0f3214bf6eb4fd9
       size: 107
     - path: models/naive_bayes/predictions.csv
       hash: md5
-      md5: fb10fa547dc036099ceed8d3ced45063
-      size: 14643
+      md5: 0bfbc3d241ebc49385ce66951337bd83
+      size: 14000
     - path: src/common.py
       hash: md5
-      md5: 0b0d085d427455aa897f6cf72050b5f4
-      size: 2278
+      md5: 028f4550437f396da0cfbb7474c3d6e3
+      size: 2337
     - path: src/evaluate.py
       hash: md5
-      md5: b5dcbf2a3203b3e5a7c9b0fc5f3c3eb3
-      size: 2030
+      md5: 1c1a179bb42bab3019db085f324d9053
+      size: 2076
     - path: src/evaluation.py
       hash: md5
-      md5: fb5574af3719f1df0834d311efb90b14
-      size: 2220
+      md5: 62f8b804f4e5f012223669d68f7911f3
+      size: 2277
     params:
       conf/evaluation/default.yaml:
         models:
@@ -377,37 +377,37 @@ stages:
     outs:
     - path: reports/errors.csv
       hash: md5
-      md5: d25a64a8cf27c4ca07baeedeef4abd0f
-      size: 4268
+      md5: f5120c123a6230222fa22fa9d476aaec
+      size: 2154
     - path: reports/figures
       hash: md5
-      md5: f1da87f305d3e37ba39c996329d98e3e.dir
-      size: 601722
+      md5: 788665d22889cf14adcd5c3144db996b.dir
+      size: 596516
       nfiles: 4
     - path: reports/metrics.json
       hash: md5
-      md5: dfc4d6e4dacc0dc52763d23a3d1b6e62
-      size: 395
+      md5: 79cbc0676f34795fecf3ba342dcff6ec
+      size: 396
   quality_gate:
     cmd: python src/quality_gate.py
     deps:
     - path: reports/metrics.json
       hash: md5
-      md5: dfc4d6e4dacc0dc52763d23a3d1b6e62
-      size: 395
+      md5: 79cbc0676f34795fecf3ba342dcff6ec
+      size: 396
     - path: src/common.py
       hash: md5
-      md5: 0b0d085d427455aa897f6cf72050b5f4
-      size: 2278
+      md5: 028f4550437f396da0cfbb7474c3d6e3
+      size: 2337
     - path: src/quality_gate.py
       hash: md5
-      md5: db535e709562f76ca8148688020dfcb2
-      size: 796
+      md5: 2e065d0d72f8de8e2889cf04f35905f3
+      size: 820
     params:
       conf/evaluation/default.yaml:
         min_accuracy: 0.95
     outs:
     - path: reports/quality_gate.json
       hash: md5
-      md5: c136649d2fc51463455f6e62c0cde42d
+      md5: 90031de65fc67aa871ff331cd4111404
       size: 95

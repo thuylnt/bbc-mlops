@@ -1,5 +1,5 @@
 {
-  "accuracy": 0.974865,
+  "accuracy": 0.983051,
   "best_model": "naive_bayes",
   "minimum": 0.95,
   "passed": true
