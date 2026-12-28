@@ -1,0 +1,10 @@
+# Used by scripts/train_bert.py only, outside the DVC pipeline (see the README).
+name: bert
+pretrained: google-bert/bert-base-uncased
+revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+max_length: 512
+epochs: 3
+batch_size: 16
+learning_rate: 2.0e-5
+weight_decay: 0.01
+validation_size: 0.15      # same validation articles as the LSTM
