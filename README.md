@@ -32,7 +32,7 @@ make up              # or, without make: docker compose up -d --build
 ```
 
 The server runs in the background. Its runs, models and artifacts are kept in the Docker volume
-`mlflow-data`. `make logs` follows its logs and `make down` stops it; the runs stay in the volume.
+`mlflow-data`. `make logs` follows its logs and `make down` stops it. The runs stay in the volume.
 If port 5000 is taken by another service, choose another port, for example
 `MLFLOW_PORT=5001 make up`, and set `MLFLOW_TRACKING_URI=http://127.0.0.1:5001` in the terminal where you run the pipeline.
 
@@ -85,7 +85,7 @@ pytest
 ```
 
 `src/train.py` only trains. Preprocessing and TF-IDF are earlier stages, so a change there must
-go through DVC; the script refuses to run on features built with other parameters.
+go through DVC. The script refuses to run on features built with other parameters.
 `dvc exp run -S` leaves the change in the workspace: before the next experiment, go back with
 `git checkout -- conf dvc.lock reports` and `dvc checkout`.
 
@@ -99,8 +99,9 @@ go through DVC; the script refuses to run on features built with other parameter
 | `docker-compose.yml`, `docker/`, `Makefile` | MLflow server in Docker (`make help` lists the commands) |
 | `dvc.yaml`, `dvc.lock` | The pipeline, and the hashes of its last execution |
 | `data/raw/*.dvc` | Pointer to the raw data |
-| `reports/` | Metrics, experiment tables and MLflow export in Git; figures in DVC |
+| `reports/` | Metrics, experiment tables and MLflow export in Git, figures in DVC |
 | `tests/` | Tests of the configuration, the data rules, the cleaning and the tracking |
+| `report/` | The report: `report.html`, its figures in `img/`, and `report.pdf` printed from it |
 
 `reports/` also holds what the report quotes:
 
@@ -108,7 +109,7 @@ go through DVC; the script refuses to run on features built with other parameter
 | --- | --- |
 | `dvc_experiments.csv` | The DVC experiments on the preprocessing (`dvc exp show --csv`) |
 | `data_versions_diff.md` | `dvc metrics diff` between data-v1 and data-v2, same parameters |
-| `mlflow_runs.csv` | Every MLflow run; the column `note` marks the runs that must not be used |
+| `mlflow_runs.csv` | Every MLflow run. The column `note` marks the runs that must not be used |
 | `bert.json` | Result of BERT |
 
 | Tag | State |
@@ -143,7 +144,7 @@ git add data/raw/bbc-text.csv.dvc && git commit -m "data: remove duplicated arti
 dvc push
 ```
 
-`dvc pull` restores both versions; there is no need to run the script again.
+`dvc pull` restores both versions, so there is no need to run the script again.
 
 ## BERT
 
