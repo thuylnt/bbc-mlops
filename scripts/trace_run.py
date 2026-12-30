@@ -20,6 +20,15 @@ def md5_at(commit, file, find):
     return find(yaml.safe_load(git("show", f"{commit}:{file}")))
 
 
+def lock_md5(lock, path):
+    """Hash of a file in dvc.lock, wherever it appears as a dependency or an output."""
+    for stage in lock["stages"].values():
+        for entry in stage.get("deps", []) + stage.get("outs", []):
+            if entry["path"] == path:
+                return entry["md5"]
+    return None
+
+
 def main(run_id) -> None:
     with initialize_config_dir(str(ROOT / "conf"), version_base="1.3"):
         cfg = compose("config")
@@ -35,7 +44,14 @@ def main(run_id) -> None:
     print(f"           modified since that commit: {tags['git.dirty']}")
     print(f"raw data   {tags['data.raw.md5']}")
     print(f"           {cfg.data.raw_pointer} at that commit: "
-          f"{'same hash' if raw == tags['data.raw.md5'] else f'DIFFERENT, {raw}'}")
+          f"{'same hash' if raw == tags['data.raw.md5'] else f'different, {raw}'}")
+    # A run logged during `dvc repro` precedes the dvc.lock that records its data.
+    train_path = f"{cfg.data.processed_dir}/train.csv"
+    train = md5_at(commit, "dvc.lock", lambda f: lock_md5(f, train_path))
+    same_train = train == tags["data.train.md5"]
+    print(f"train set  {tags['data.train.md5']}")
+    print(f"           dvc.lock at that commit: "
+          f"{'same hash' if same_train else f'different, {train}: rebuild the data'}")
     print("parameters " + ", ".join(f"{k.split('.')[1]}={v}" for k, v in
                                     sorted(run.data.params.items()) if k.startswith("model.")))
     # The run may have received values on the command line: give them all again.
@@ -44,8 +60,9 @@ def main(run_id) -> None:
     script = "scripts/train_bert.py" if tags["model"] == "bert" else "src/train.py"
     print(f"\nTo run it again:\n  git checkout {commit[:10]}\n  dvc pull")
     if tags["git.dirty"] == "true":
-        print("  (first set the preprocessing and features values logged in MLflow, "
-              "then `dvc repro features`)")
+        print("  (first set the preprocessing and features values logged in MLflow)")
+    if tags["git.dirty"] == "true" or not same_train:
+        print("  dvc repro features")
     print(f"  python {script} model={tags['model']} {overrides}")
 
 
